@@ -13,9 +13,13 @@ const DetailedGuideEditor = ({ guide, idx, data, setData, handleUpdate, handleDe
     setExpandedSections(prev => ({ ...prev, [section]: !prev[section] }));
   };
 
-  const updateGuide = (field, value) => {
+  const updateGuide = (fieldOrObj, value) => {
     const newData = [...data];
-    newData[idx] = { ...newData[idx], [field]: value };
+    if (typeof fieldOrObj === 'object' && fieldOrObj !== null) {
+      newData[idx] = { ...newData[idx], ...fieldOrObj };
+    } else {
+      newData[idx] = { ...newData[idx], [fieldOrObj]: value };
+    }
     setData(newData);
   };
 
@@ -120,8 +124,10 @@ const DetailedGuideEditor = ({ guide, idx, data, setData, handleUpdate, handleDe
                       placeholder="e.g., Tromso Northern Lights"
                       defaultValue={guide.title} 
                       onBlur={(e) => {
-                        updateGuide('title', e.target.value);
-                        updateGuide('slug', e.target.value.toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, ''));
+                        updateGuide({
+                          title: e.target.value,
+                          slug: e.target.value.toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '')
+                        });
                       }}
                     />
                   </div>

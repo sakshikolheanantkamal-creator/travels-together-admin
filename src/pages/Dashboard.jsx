@@ -1154,6 +1154,124 @@ const Dashboard = () => {
                                 ))}
                               </div>
                             </div>
+
+                            {/* Day-by-Day Schedule Section */}
+                            <div className="p-6 bg-amber-50/50 rounded-3xl border border-amber-100 space-y-4">
+                              <div className="flex items-center justify-between">
+                                <h4 className="font-black text-amber-700 uppercase tracking-widest text-[10px] flex items-center gap-2">
+                                  <div className="w-2 h-2 bg-amber-500 rounded-full"></div>
+                                  Day-by-Day Schedule
+                                </h4>
+                                <button 
+                                  onClick={() => {
+                                    const newData = [...data];
+                                    const currentDays = newData[idx].days || [];
+                                    const nextDayNum = currentDays.length + 1;
+                                    newData[idx] = { 
+                                      ...newData[idx], 
+                                      days: [...currentDays, { 
+                                        day: nextDayNum, 
+                                        title: `Day ${nextDayNum} Title`, 
+                                        activity: '', 
+                                        tips: '' 
+                                      }] 
+                                    };
+                                    setData(newData);
+                                  }}
+                                  className="bg-amber-600 text-white p-2 rounded-xl hover:bg-amber-700 transition-all shadow-lg shadow-amber-500/10"
+                                >
+                                  <Plus size={16} />
+                                </button>
+                              </div>
+                              
+                              <div className="space-y-4">
+                                {itinerary.days?.map((day, dIdx) => (
+                                  <div key={dIdx} className="p-4 bg-white rounded-2xl border border-amber-100 space-y-3 relative group/day shadow-sm">
+                                    <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                                      <span className="text-xs font-bold text-amber-700">Day {day.day}</span>
+                                      <button 
+                                        onClick={() => {
+                                          const newData = [...data];
+                                          const filteredDays = newData[idx].days.filter((_, i) => i !== dIdx)
+                                            .map((d, i) => ({ ...d, day: i + 1 })); // Re-number days
+                                          newData[idx].days = filteredDays;
+                                          setData(newData);
+                                        }}
+                                        className="p-2 text-rose-500 hover:bg-rose-50 rounded-xl transition-all"
+                                      >
+                                        <Trash2 size={16} />
+                                      </button>
+                                    </div>
+                                    
+                                    <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+                                      <div className="md:col-span-2 space-y-1">
+                                        <label className="text-[9px] font-black text-slate-400 uppercase tracking-wider block ml-1">Day #</label>
+                                        <input 
+                                          type="number" 
+                                          className="w-full bg-slate-50 border border-slate-200 p-2 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-amber-500/10 outline-none" 
+                                          defaultValue={day.day} 
+                                          onBlur={(e) => {
+                                            const newData = [...data];
+                                            const newDays = [...newData[idx].days];
+                                            newDays[dIdx] = { ...newDays[dIdx], day: parseInt(e.target.value) || dIdx + 1 };
+                                            newData[idx].days = newDays;
+                                            setData(newData);
+                                          }} 
+                                        />
+                                      </div>
+                                      
+                                      <div className="md:col-span-10 space-y-1">
+                                        <label className="text-[9px] font-black text-slate-400 uppercase tracking-wider block ml-1">Title</label>
+                                        <input 
+                                          type="text" 
+                                          className="w-full bg-slate-50 border border-slate-200 p-2 rounded-xl text-xs font-bold text-slate-700 focus:ring-2 focus:ring-amber-500/10 outline-none" 
+                                          defaultValue={day.title} 
+                                          onBlur={(e) => {
+                                            const newData = [...data];
+                                            const newDays = [...newData[idx].days];
+                                            newDays[dIdx] = { ...newDays[dIdx], title: e.target.value };
+                                            newData[idx].days = newDays;
+                                            setData(newData);
+                                          }} 
+                                        />
+                                      </div>
+                                    </div>
+
+                                    <div className="space-y-1">
+                                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-wider block ml-1">Activity / Description</label>
+                                      <textarea 
+                                        className="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl text-xs text-slate-600 focus:ring-2 focus:ring-amber-500/10 outline-none h-20 leading-relaxed resize-none" 
+                                        defaultValue={day.activity} 
+                                        onBlur={(e) => {
+                                          const newData = [...data];
+                                          const newDays = [...newData[idx].days];
+                                          newDays[dIdx] = { ...newDays[dIdx], activity: e.target.value };
+                                          newData[idx].days = newDays;
+                                          setData(newData);
+                                        }} 
+                                      />
+                                    </div>
+
+                                    <div className="space-y-1">
+                                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-wider block ml-1">Local Tip</label>
+                                      <input 
+                                        type="text" 
+                                        className="w-full bg-slate-50 border border-slate-200 p-2 rounded-xl text-xs text-slate-500 italic focus:ring-2 focus:ring-amber-500/10 outline-none" 
+                                        defaultValue={day.tips || ""} 
+                                        placeholder="e.g. Visit the Arctic Cathedral in the evening."
+                                        onBlur={(e) => {
+                                          const newData = [...data];
+                                          const newDays = [...newData[idx].days];
+                                          newDays[dIdx] = { ...newDays[dIdx], tips: e.target.value };
+                                          newData[idx].days = newDays;
+                                          setData(newData);
+                                        }} 
+                                      />
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
                           </div>
                         </div>
                       </div>
