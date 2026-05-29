@@ -30,6 +30,7 @@ import {
   ShieldCheck,
   LayoutDashboard
 } from 'lucide-react';
+import logo from '../assets/logo.png';
 
 const Dashboard = () => {
   const [activeTab, setActiveTab] = useState(() => {
@@ -253,20 +254,23 @@ const Dashboard = () => {
 
       {/* Sidebar */}
       <aside className={`fixed inset-y-0 left-0 w-80 bg-[#0f172a] text-slate-300 flex flex-col z-50 transition-all duration-300 lg:relative lg:translate-x-0 ${isSidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
-        <div className="p-8 border-b border-slate-800/50 flex-shrink-0">
-          <div className="flex items-center justify-between mb-2">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-xl shadow-indigo-500/10 group hover:scale-110 transition-transform">
-                <img src="/vite.svg" alt="Logo" className="w-8 h-8 group-hover:rotate-12 transition-transform" />
+        <div className="p-6 border-b border-slate-800/50 flex-shrink-0 relative">
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-8 group cursor-pointer">
+              <div className="w-16 h-16 flex items-center justify-center shrink-0">
+                <img src={logo} alt="Logo" className="h-14 w-auto object-contain brightness-200 transition-transform duration-300 group-hover:scale-110" />
               </div>
-              <div>
-                <h2 className="text-white text-xl font-black tracking-tight leading-none">TRAVELLERS</h2>
-                <p className="text-[10px] text-indigo-400 font-black uppercase tracking-[0.2em] mt-1">Together CMS</p>
+              <div className="flex flex-col min-w-0">
+                <span className="text-white text-base font-bold tracking-tight leading-none truncate">The Travellers</span>
+                <span className="text-brand-yellow text-xs font-bold tracking-wide mt-1">Together</span>
               </div>
+            </div>
+            <div className="pt-3 border-t border-slate-800/40">
+              <h2 className="text-slate-500 text-[9px] font-black uppercase tracking-[0.25em]">Admin Dashboard</h2>
             </div>
             <button 
               onClick={() => setIsSidebarOpen(false)}
-              className="lg:hidden p-2 text-slate-500 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"
+              className="lg:hidden absolute top-6 right-6 p-2 text-slate-500 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"
             >
               <X size={20} />
             </button>
@@ -285,11 +289,11 @@ const Dashboard = () => {
                   }}
                   className={`w-full flex items-center gap-3.5 px-4 py-4 rounded-2xl transition-all duration-300 group ${
                     activeTab === item.id 
-                    ? "bg-indigo-600 text-white shadow-xl shadow-indigo-500/20 scale-[1.02]" 
+                    ? "bg-amber-400 text-slate-900 shadow-xl shadow-amber-500/20 scale-[1.02]" 
                     : "hover:bg-slate-800/50 hover:text-white hover:translate-x-1"
                   }`}
                 >
-                  <span className={`${activeTab === item.id ? "text-white" : "text-slate-500 group-hover:text-indigo-400"} transition-colors`}>
+                  <span className={`${activeTab === item.id ? "text-slate-900" : "text-slate-500 group-hover:text-amber-400"} transition-colors`}>
                     {React.cloneElement(item.icon, { size: 22 })}
                   </span>
                   <span className="font-bold text-sm tracking-tight">{item.label}</span>
@@ -334,9 +338,9 @@ const Dashboard = () => {
               <Menu size={24} />
             </button>
             <div className="flex items-center gap-3 text-slate-300 text-xs font-black uppercase tracking-[0.2em]">
-              <span className="text-slate-400 hover:text-slate-600 transition-colors cursor-pointer hidden sm:inline">CMS</span>
+              <span className="text-slate-400 hover:text-slate-600 transition-colors cursor-pointer hidden sm:inline">Admin</span>
               <ChevronRight size={14} className="hidden sm:inline" />
-              <span className="text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-lg">
+              <span className="text-slate-900 bg-amber-400 px-3 py-1.5 rounded-lg">
                 {sidebarItems.find(i => i.id === activeTab)?.label || activeTab}
               </span>
             </div>
@@ -369,9 +373,9 @@ const Dashboard = () => {
                 </div>
                 <div className="relative">
                   <div className="w-12 h-12 bg-gradient-to-br from-indigo-50 to-slate-100 rounded-2xl flex items-center justify-center border-2 border-white shadow-md group-hover:shadow-indigo-500/20 transition-all group-hover:scale-105">
-                    <User size={24} className="text-indigo-600" />
+                    <User size={24} className="text-slate-900" />
                   </div>
-                  <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white shadow-sm"></div>
+                  <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-amber-400 rounded-full border-2 border-white shadow-sm"></div>
                 </div>
               </div>
 
@@ -410,9 +414,9 @@ const Dashboard = () => {
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-12">
             <div>
               <div className="flex items-center gap-3 mb-2">
-                <h1 className="text-3xl lg:text-5xl font-black text-slate-900 tracking-tighter">
-                  {sidebarItems.find(i => i.id === activeTab)?.label || activeTab}
-                </h1>
+                <h1 className="text-3xl lg:text-4xl font-black text-slate-900 tracking-tighter">
+              {sidebarItems.find(i => i.id === activeTab)?.label || activeTab}
+            </h1>
               </div>
               <p className="text-slate-400 font-bold text-sm lg:text-base tracking-tight">Empower your platform with real-time content orchestration.</p>
             </div>

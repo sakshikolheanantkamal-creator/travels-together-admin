@@ -3,9 +3,15 @@
 
 @theme {
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --color-brand-dark: #0f172a;
+  --color-brand-yellow: #fcd34d;
+  --color-brand-white: #ffffff;
 }
 
 :root {
+  --brand-dark: #0f172a;
+  --brand-yellow: #fcd34d;
+  --brand-white: #ffffff;
   font-family: "Poppins", sans-serif;
   --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
